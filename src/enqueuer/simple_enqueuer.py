@@ -11,14 +11,36 @@ class SimpleEnqueuer(Enqueuer):
         if queueID not in self.queueDict:
             raise KeyError("queue is not registered")
 
-        queue = self.queueDict[queueID]
+        q = self.queueDict[queueID]
 
-        enqueue
+        try:
+            q.append(task)
 
-        pass
+        except RuntimeError or ValueError:
+            # TODO : we should log on a prod
+            print("Failed to enqueue")
+            return False
+
+        return True
 
     def dequeue(self, type, queueID):
-        pass
+
+        if queueID not in self.queueDict:
+            raise KeyError("queue is not registered")
+
+        q = self.queueDict[queueID]
+
+        if type == "first":
+            pass
+
+        elif type == "last":
+            pass
+
+        elif type == "priority":
+            pass
+
+
+        raise ValueError("invalid type")
 
     def registerQueue(self, queueID):
         pass

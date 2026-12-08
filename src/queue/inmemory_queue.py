@@ -53,7 +53,7 @@ class inmemoryQueue(Queue):
 
     def append(self, task):
         if len(self.taskQueue) == self.maxSize:
-            return False
+            raise RuntimeError("queue is full")
 
         if self.isDuplicate(task):
             raise ValueError("duplicate task, failed to enqueue")
