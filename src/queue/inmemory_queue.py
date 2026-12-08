@@ -64,3 +64,6 @@ class inmemoryQueue(Queue):
         self.currentTaskIds.add(task.id)
         return True
 
+    def flushQueue(self):
+        pass
+

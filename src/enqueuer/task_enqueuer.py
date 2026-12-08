@@ -12,7 +12,7 @@ class Enqueuer(ABC):
         pass
 
     @abstractmethod
-    def registerQueue(self, queueID):
+    def registerQueue(self, queueID, queue):
         pass
 
     @abstractmethod

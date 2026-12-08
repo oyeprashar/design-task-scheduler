@@ -1,4 +1,5 @@
 from src.enqueuer.task_enqueuer import Enqueuer
+from src.queue.queue import Queue
 
 
 class SimpleEnqueuer(Enqueuer):
@@ -17,7 +18,7 @@ class SimpleEnqueuer(Enqueuer):
             q.append(task)
 
         except RuntimeError or ValueError:
-            # TODO : we should log on a prod
+            # we should log on a prod
             print("Failed to enqueue")
             return False
 
@@ -31,20 +32,29 @@ class SimpleEnqueuer(Enqueuer):
         q = self.queueDict[queueID]
 
         if type == "first":
-            pass
+            return q.popFirst()
 
         elif type == "last":
-            pass
+            return q.popLast()
 
         elif type == "priority":
-            pass
-
+            return q.popHighestPriority()
 
         raise ValueError("invalid type")
 
-    def registerQueue(self, queueID):
-        pass
+    def registerQueue(self, queueID, queue):
+
+        if not isinstance(queue, Queue):
+            raise TypeError("invalid queue object")
+
+        if queueID in self.queueDict:
+            raise KeyError("queueID already exists!")
+
+        self.queueDict[queueID] = queue
+        return True
+
 
     def removeQueue(self, queueID):
-        pass
+        self.queueDict.pop(queueID, None)
+        return True
 

@@ -17,3 +17,7 @@ class Queue(ABC):
     @abstractmethod
     def append(self, task):
         pass
+
+    @abstractmethod
+    def flushQueue(self):
+        pass
