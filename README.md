@@ -11,3 +11,7 @@ This is the reconstructed prompt based on reported Cloudflare interviews. The ex
 
 # Architecture of my solution
 ![img.png](img.png)
+
+# Task breakdown 
+1. 
+2. 

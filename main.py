@@ -1,27 +1,35 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI
+from src.api.routes import router
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+from src.scheduler.simple_scheduler import SimpleScheduler
 
-
-class EnqueueRequest(BaseModel):
-    task_id: str
-    queue_id: str
-    worker_id: str
-    body: dict
-    priority: int = 0
-    execute_at: float or None = None
+"""
+Here we will write the code to initialise the queue
 
 
-@app.post("/enqueue", status_code=202)
-def enqueue(request: EnqueueRequest):
-    try:
-        # Plug in your task enqueuer here
+Initialise task scheduler and inject all the dependencies
+"""
 
-        return {
-            "success": True,
-            "task_id": request.task_id
-        }
 
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    # queue = InMemoryQueue()
+    # scheduler = SimpleScheduler(queue)
+    # handler = TaskHandler(scheduler)
+    #
+
+    scheduler = SimpleScheduler()
+    app.state.taskScheduler = scheduler
+    scheduler.start() # the that works in the background
+
+    yield
+
+    scheduler.stop() # the that works in the background
+
+    # Shutdown logic goes here
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(router)

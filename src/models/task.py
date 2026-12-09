@@ -1,11 +1,14 @@
-class Task:
+import uuid
+from pydantic import BaseModel, Field
+from typing import Optional
 
-    def __init__(self, id, body, workerID, priority):
-        self.id = id
-        self.workerID = workerID
-        self.body = body # we marshall the string into struct
-        self.priority = priority # smaller is better
+class Task(BaseModel):
+    task_id: str
+    queue_id: str
+    worker_id: str
+    body: dict
+    priority: int = 0
+    execute_at: Optional[float] = None
 
-    # smaller priority == most important
     def __lt__(self, other):
         return self.priority <= other.priority
