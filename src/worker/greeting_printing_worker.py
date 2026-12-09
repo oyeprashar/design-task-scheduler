@@ -5,6 +5,7 @@ import json
 
 class GreetingPrintingWorker(Worker):
 
+
     def execute(self, task):
         greetingPayload  = GreetingPrintingModel(**json.loads(task.body))
         print(greetingPayload.greeting," ",greetingPayload.name)
